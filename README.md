@@ -224,3 +224,5 @@ This makes Vue create a fresh component whenever the URL changes. After the fix 
 - **Security:** parameterized SQL stops SQL injection, Vue's `{{ }}` escapes HTML to stop XSS, and CORS only allows the configured frontend origin.
 - **Validation twice:** the frontend gives instant feedback, and the backend re-checks because anyone can call the API directly.
 - **Why a volume on Railway:** SQLite is a file, and container disks are temporary.
+#   n o t e s - m a n a g e m e n t - s y s t e m  
+ 
