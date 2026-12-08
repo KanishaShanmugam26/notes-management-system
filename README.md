@@ -118,17 +118,7 @@ Error responses look like `{ "error": "Title is required." }`.
 
 Validation rules: title and content must be non-empty strings; title is at most 200 characters; content is at most 50,000 characters.
 
-## Screenshots
-
-Take these once the app is running and save them in a `screenshots/` folder.
-
-| Page | Screenshot |
-|---|---|
-| Dashboard | `[TODO: screenshots/dashboard.png]` |
-| All notes (search and sort) | `[TODO: screenshots/notes.png]` |
-| Create / edit form | `[TODO: screenshots/form.png]` |
-| Delete confirmation | `[TODO: screenshots/delete-modal.png]` |
-| Mobile layout | `[TODO: screenshots/mobile.png]` |
+## Screenshots is attached in the folder
 
 ## Deployment
 
