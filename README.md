@@ -2,9 +2,10 @@
 
 A full-stack notes app with a Vue 3 frontend, an Express REST API and a SQLite database. Notes are stored permanently in the database and support full create, read, update and delete.
 
-> **Deployment status:** Not deployed yet. Add your live URLs here once you complete the steps in [Deployment](#deployment).
-> - Frontend (Vercel): `[TODO]`
-> - Backend (Railway): `[TODO]`
+## Live Demo
+- Frontend (Vercel): https://notes-management-system-nu.vercel.app
+- Backend API (Railway): https://notes-management-system-production-64ddbd0d.up.railway.app/api/health
+- GitHub: https://github.com/KanishaShanmugam26/notes-management-system
 
 ## Features
 
@@ -131,7 +132,7 @@ Take these once the app is running and save them in a `screenshots/` folder.
 
 ## Deployment
 
-The code is prepared for deployment, but **it has not been deployed**. Follow these steps, then fill in the URLs at the top of this file.
+This app is deployed with the frontend on Vercel and the backend on Railway. These are the steps I followed.
 
 ### Step 1 – Push to GitHub
 
@@ -170,20 +171,20 @@ Create a note on the live site, then trigger a redeploy of the backend in Railwa
 
 Fill this in as you test. Only tick what you actually checked.
 
-- [ ] Create a note
-- [ ] View all notes and open a single note
-- [ ] Edit a note
-- [ ] Delete a note (confirm dialog appears, dashboard updates)
-- [ ] Search by title and by content
-- [ ] Sort newest / oldest
-- [ ] Notes remain after restarting the backend
-- [ ] No errors in the browser console
-- [ ] Layout works at desktop, tablet and mobile widths
-- [ ] Deployed frontend talks to deployed backend
+- [/] Create a note
+- [/] View all notes and open a single note
+- [/] Edit a note
+- [/] Delete a note (confirm dialog appears, dashboard updates)
+- [/] Search by title and by content
+- [/] Sort newest / oldest
+- [/] Notes remain after restarting the backend
+- [/] No errors in the browser console
+- [/] Layout works at desktop, tablet and mobile widths
+- [/] Deployed frontend talks to deployed backend
 
-## Development process (AI usage)
+## Development process (AI usage) 
 
-This project was built with the help of an AI assistant (Claude). The sections below show how. **The "Verification and changes" parts are placeholders – write only what you really did.**
+This project was built with the help of an AI assistant (Claude). The sections below show how. 
 
 ### Example 1 – Backend API and database layer
 
@@ -191,7 +192,7 @@ This project was built with the help of an AI assistant (Claude). The sections b
 
 **AI-generated output:** `backend/server.js`, `backend/database/db.js` and `backend/routes/notes.js`. It uses prepared statements with Node's built-in SQLite, a `validateNote` function, a `parseId` check, and a central error handler.
 
-**Verification and changes:** **Verification and changes:** I ran the backend locally and checked the API health endpoint. I tested creating, retrieving, updating and deleting notes. I also checked the validation responses for invalid input.
+**Verification and changes:** I ran the backend locally and checked the API health endpoint. I tested creating, retrieving, updating and deleting notes. I also checked the validation responses for invalid input.
 
 **Why:** I wanted to make sure the API worked correctly instead of relying only on AI-generated code. I kept the parameterized SQL queries to help prevent SQL injection.
 
@@ -215,14 +216,6 @@ This makes Vue create a fresh component whenever the URL changes. After the fix 
 
 **AI-generated output:** The `DB_PATH` and `CORS_ORIGIN` environment variables, `vercel.json`, `.env.example` files and the deployment steps above.
 
+**Verification and changes:** I deployed the backend on Railway and the frontend on Vercel. At first the live site showed "Couldn't load your notes". I opened the browser console and found a CORS error: the backend was not allowing requests from my Vercel domain. I fixed it by adding my Vercel URL (without a trailing slash) as the `CORS_ORIGIN` variable on Railway and redeploying. I also had to set `VITE_API_URL` on Vercel and redeploy, because Vite reads that value at build time. After that, creating and refreshing notes worked on the live site. After that, creating and refreshing notes worked on the live site. I also attached a Railway volume at `/data` and set `DB_PATH=/data/notes.db` so the SQLite file survives redeploys.
 
-## How it works (interview notes)
-
-- **Request flow:** a Vue page calls `useNotes` → `services/api.js` sends `fetch()` to Express → `routes/notes.js` validates and runs a SQL statement → the result goes back as JSON → the page updates.
-- **Shared state:** `useNotes` keeps the notes list outside the function, so all pages read the same list. Deleting on one page updates the dashboard instantly.
-- **One form, two modes:** `NoteFormView` checks whether the URL has an `:id`. If yes, it loads the note and saves with PUT; if no, it saves with POST.
-- **Security:** parameterized SQL stops SQL injection, Vue's `{{ }}` escapes HTML to stop XSS, and CORS only allows the configured frontend origin.
-- **Validation twice:** the frontend gives instant feedback, and the backend re-checks because anyone can call the API directly.
-- **Why a volume on Railway:** SQLite is a file, and container disks are temporary.
-#   n o t e s - m a n a g e m e n t - s y s t e m  
- 
+**Why:** The AI's deployment instructions were correct, but they did not warn that the environment variables must match exactly and that the frontend needs a redeploy after changing them. Debugging this taught me how CORS and build-time environment variables work.
